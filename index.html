@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="ru" data-theme="dark" data-default-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0f1d">
+<title>ChainGuard AI — контроль качества поставок и репутации поставщиков</title>
+<meta name="description" content="ChainGuard AI: цифровая приёмка поставок, ИИ-скоринг поставщиков, авто-акты и претензии для ритейла и HoReCa в Узбекистане.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%235b8cff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232f4fd8%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22url%28%23g%29%22/%3E%3Cpath%20d%3D%22M32%2012l16%206v12c0%2011-7%2018-16%2022-9-4-16-11-16-22V18z%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M24%2032l6%206%2011-12%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+<style>
+/* ChainGuard AI — общая дизайн-система (сайт + панель): токены тем, типографика, кнопки, карточки,
+   бейджи зон, поля ввода, графики, модальные окна, анимации. Меняйте палитру здесь — изменится всё. */
+
+:root{
+  --font:"Inter","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"SF Pro Text",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --r-lg:18px;--r-md:12px;--r-sm:9px;
+  color-scheme:light;
+  --bg:#f3f5fa;--bg-1:#e4ebff;--bg-2:#efe8fb;
+  --surface:#ffffff;--surface-2:#f7f9fc;--surface-3:#eef2f8;
+  --border:#e3e8f1;--border-2:#d6dde9;
+  --text:#0f172a;--text-2:#334155;--muted:#5b6680;--faint:#8b95ab;
+  --accent:#2f6bff;--accent-2:#5b8cff;--accent-soft:#e8efff;--accent-shadow:rgba(47,107,255,.45);
+  --side:rgba(255,255,255,.78);
+  --sh-1:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.04);
+  --sh-2:0 1px 2px rgba(16,24,40,.04),0 10px 28px -12px rgba(16,24,40,.16),0 3px 8px -4px rgba(16,24,40,.06);
+  --sh-3:0 2px 4px rgba(16,24,40,.05),0 28px 52px -18px rgba(16,24,40,.30),0 8px 18px -8px rgba(16,24,40,.10);
+  --hl:inset 0 1px 0 rgba(255,255,255,.9);
+  --ok:#16a34a;--watch:#d39b00;--risk:#ea7a1a;--black:#dc2626;--nodata:#8a93a6;
+  --ok-i:#11793a;--watch-i:#8a6500;--risk-i:#b4530b;--black-i:#b91c1c;--nodata-i:#5b6680;
+  --ok-s:#e7f6ed;--watch-s:#fdf4d8;--risk-s:#fdeedf;--black-s:#fde8e8;--nodata-s:#eef0f4;
+  --c1:#257de0;--c2:#f47230;--c3:#00b894;--c4:#f2a600;--c5:#ee7fac;
+  --grid:#edf0f6;--axis:#cfd6e3;--glare:rgba(47,107,255,.07);--overlay:rgba(15,23,42,.42);
+  --tip-bg:#0f172a;--tip-fg:#f8fafc;
+}
+[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#0a0f1d;--bg-1:#13204a;--bg-2:#22163f;
+  --surface:#111829;--surface-2:#141c30;--surface-3:#1a2540;
+  --border:#222d47;--border-2:#2d3a5a;
+  --text:#e8ecf7;--text-2:#c9d1e4;--muted:#97a3c0;--faint:#6c7894;
+  --accent:#5b8cff;--accent-2:#7ea5ff;--accent-soft:#1a2750;--accent-shadow:rgba(91,140,255,.45);
+  --side:rgba(14,21,39,.82);
+  --sh-1:0 1px 2px rgba(0,0,0,.4);
+  --sh-2:0 1px 2px rgba(0,0,0,.35),0 14px 32px -14px rgba(0,0,0,.7);
+  --sh-3:0 2px 4px rgba(0,0,0,.4),0 30px 60px -18px rgba(0,0,0,.85);
+  --hl:inset 0 1px 0 rgba(255,255,255,.06);
+  --ok:#22c55e;--watch:#e3b12a;--risk:#f08a3c;--black:#f05252;--nodata:#7d879c;
+  --ok-i:#4ade80;--watch-i:#f2c94c;--risk-i:#f9a362;--black-i:#ff7b7b;--nodata-i:#a3adc2;
+  --ok-s:#0f2e1e;--watch-s:#30270c;--risk-s:#382210;--black-s:#391519;--nodata-s:#1c2335;
+  --c1:#338ced;--c2:#e76624;--c3:#00a888;--c4:#d28e05;--c5:#e24d8b;
+  --grid:#1b253c;--axis:#33405e;--glare:rgba(130,165,255,.09);--overlay:rgba(2,6,16,.62);
+  --tip-bg:#e8ecf7;--tip-fg:#0f172a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font:14px/1.45 var(--font);color:var(--text);background:
+  radial-gradient(1100px 620px at -10% -18%,var(--bg-1),transparent 60%),
+  radial-gradient(900px 520px at 112% -12%,var(--bg-2),transparent 56%),var(--bg);
+  background-attachment:fixed;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+  transition:background-color .3s,color .3s}
+button,input,select,textarea{font:inherit;color:inherit}
+.i{flex:none;display:block}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+.spacer{flex:1}
+a{color:var(--accent)}
+
+/* ── элементы ── */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:18px 20px;position:relative;min-width:0;
+  box-shadow:var(--sh-2),var(--hl);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .35s,background-color .3s,border-color .3s}
+.card h3{font-size:15px;font-weight:650;margin:0 0 14px;display:flex;align-items:center;gap:9px;letter-spacing:-.005em}
+.card h3 .chip{margin-left:auto}
+.tilt{transform-style:preserve-3d;will-change:transform}
+.tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(480px circle at var(--gx,50%) var(--gy,0%),var(--glare),transparent 45%)}
+.tilt:hover{box-shadow:var(--sh-3),var(--hl)}
+.tilt:hover::after{opacity:1}
+.grid{display:grid;gap:16px;margin-bottom:16px}
+.kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
+.charts3{grid-template-columns:1.15fr 1fr 1fr}
+.two{grid-template-columns:1fr 1fr}
+.recv{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.cards{grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr))}
+.fcg{grid-template-columns:repeat(auto-fill,minmax(min(460px,100%),1fr))}
+.scen{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:12px;
+  border:1px solid var(--border-2);background:var(--surface);color:var(--text);font-weight:600;cursor:pointer;white-space:nowrap;
+  box-shadow:var(--sh-1),var(--hl);transition:transform .15s,box-shadow .2s,background .2s,opacity .2s;text-decoration:none;user-select:none}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--sh-2),var(--hl)}
+.btn:active{transform:translateY(1px) scale(.985);box-shadow:var(--sh-1)}
+.btn:focus-visible,.seg button:focus-visible,.nav button:focus-visible{outline:3px solid var(--accent-soft);outline-offset:1px}
+.btn.primary{background:linear-gradient(180deg,var(--accent-2),var(--accent));border-color:transparent;color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -2px 0 rgba(0,0,0,.12),0 10px 22px -10px var(--accent-shadow)}
+.btn.success{background:linear-gradient(180deg,#2fbf67,#16a34a);border-color:transparent;color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -2px 0 rgba(0,0,0,.12),0 10px 22px -10px rgba(22,163,74,.55)}
+.btn.warn{background:linear-gradient(180deg,#f59a4b,#ea7a1a);border-color:transparent;color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -2px 0 rgba(0,0,0,.12),0 10px 22px -10px rgba(234,122,26,.55)}
+.btn.ok-outline{color:var(--ok-i);border-color:var(--ok);background:var(--ok-s)}
+.btn.danger{color:var(--black-i);border-color:var(--black);background:var(--black-s)}
+.btn.ghost{background:var(--surface-2)}
+.btn.lg{height:50px;font-size:15px;border-radius:14px}
+.btn.sm{height:32px;padding:0 11px;font-size:12.5px;border-radius:10px}
+.btn.icon{width:40px;padding:0}
+.btn.sm.icon{width:32px}
+.btn.block{width:100%}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.seg{display:inline-flex;background:var(--surface-3);border-radius:12px;padding:3px;gap:2px;box-shadow:inset 0 1px 2px rgba(0,0,0,.06);border:1px solid var(--border)}
+.seg button{border:0;background:transparent;height:32px;min-width:36px;padding:0 10px;border-radius:9px;font-weight:650;font-size:12.5px;color:var(--muted);
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background .2s,color .2s,box-shadow .2s}
+.seg button.on{background:var(--surface);color:var(--text);box-shadow:var(--sh-1),var(--hl)}
+.seg.sev button.on[data-v=low]{color:var(--ok-i)} .seg.sev button.on[data-v=medium]{color:var(--watch-i)} .seg.sev button.on[data-v=high]{color:var(--black-i)}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;min-width:0}
+.field>span{font-size:12.5px;color:var(--muted);font-weight:550}
+input[type=text],input[type=number],input[type=password],input[type=search],select,textarea{width:100%;min-width:0;height:42px;padding:0 12px;border-radius:12px;
+  border:1px solid var(--border-2);background:var(--surface-2);outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+textarea{height:auto;min-height:104px;padding:11px 12px;resize:vertical;line-height:1.5}
+select{appearance:none;-webkit-appearance:none;padding-right:34px;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238b95ab' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft);background:var(--surface)}
+.toolbar select{width:auto;min-width:180px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.with-btn{display:flex;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--border-2);background:var(--surface-2);
+  font-size:12.5px;font-weight:600;color:var(--text-2);cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s}
+button.chip:hover{transform:translateY(-1px);box-shadow:var(--sh-1);background:var(--surface)}
+.chip.static{cursor:default;height:24px;font-size:11.5px;color:var(--muted)}
+.step{width:26px;height:26px;border-radius:9px;display:inline-grid;place-items:center;font-size:13px;font-weight:750;color:#fff;flex:none;
+  background:linear-gradient(145deg,var(--accent-2),var(--accent));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 12px -6px var(--accent-shadow)}
+.divider{height:1px;background:var(--border);margin:20px 0}
+
+/* ── зоны: объёмные бейджи и индикаторы ── */
+.z-ok{--zc:var(--ok);--zi:var(--ok-i);--zs:var(--ok-s)}
+.z-watch{--zc:var(--watch);--zi:var(--watch-i);--zs:var(--watch-s)}
+.z-risk{--zc:var(--risk);--zi:var(--risk-i);--zs:var(--risk-s)}
+.z-blacklist{--zc:var(--black);--zi:var(--black-i);--zs:var(--black-s)}
+.z-nodata{--zc:var(--nodata);--zi:var(--nodata-i);--zs:var(--nodata-s)}
+.badge{display:inline-flex;align-items:center;gap:7px;height:26px;padding:0 11px 0 9px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;
+  color:var(--zi);background:var(--zs);border:1px solid rgba(0,0,0,.04);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.05),0 3px 8px -4px var(--zc)}
+.badge i{width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.85),var(--zc) 60%);
+  box-shadow:0 0 0 2px var(--surface),0 1px 3px rgba(0,0,0,.25)}
+.score{min-width:46px;height:32px;padding:0 8px;border-radius:11px;display:inline-grid;place-items:center;font-weight:800;font-size:14px;color:#fff;flex:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 60%),var(--zc);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(0,0,0,.14),0 8px 16px -8px var(--zc);text-shadow:0 1px 1px rgba(0,0,0,.2)}
+.z-watch .score,.score.z-watch{color:#3a2a00;text-shadow:none}
+.bar{height:9px;border-radius:99px;background:var(--surface-3);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.08)}
+.bar>b{display:block;height:100%;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0)),var(--zc,var(--accent));
+  box-shadow:0 0 10px -2px var(--zc,var(--accent));transform-origin:left;animation:growX .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes growX{from{transform:scaleX(0)}}
+@keyframes growY{from{transform:scaleY(0)}}
+
+/* ── KPI ── */
+.kpi{padding:16px 18px 14px;overflow:hidden}
+.kpi .top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;flex:none;
+  background:linear-gradient(145deg,rgba(255,255,255,.25),rgba(255,255,255,0) 55%),var(--ic,var(--accent));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(0,0,0,.14),0 10px 18px -10px var(--ic,var(--accent));
+  transform:translateZ(20px)}
+.kpi .lbl{font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.25}
+.kpi .val{font-size:clamp(21px,1.95vw,29px);font-weight:780;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums;transform:translateZ(14px)}
+.kpi .val small{font-size:15px;color:var(--muted);font-weight:650;letter-spacing:0}
+.kpi .s{font-size:12px;color:var(--muted);margin-top:3px}
+.kpi .spark{height:34px;margin:8px -4px 0}
+
+/* ── графики ── */
+.chart{width:100%;min-height:120px;position:relative}
+.chart svg{display:block;overflow:visible}
+.chart text{font:12px var(--font);fill:var(--text-2)}
+.chart text.val{fill:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.chart text.ax{fill:var(--faint);font-size:11px}
+.chart .track{fill:var(--surface-3)}
+.chart .gl{stroke:var(--grid);stroke-width:1}
+.chart .base{stroke:var(--axis);stroke-width:1}
+.chart .mk{cursor:default;transition:opacity .2s}
+.chart .gx{transform-box:fill-box;transform-origin:left center;animation:growX .9s cubic-bezier(.2,.8,.2,1) both}
+.chart .gy{transform-box:fill-box;transform-origin:center bottom;animation:growY .9s cubic-bezier(.2,.8,.2,1) both}
+.chart .draw{stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 1.3s cubic-bezier(.3,.7,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.donut{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.donut svg{flex:none;filter:drop-shadow(0 10px 14px rgba(16,24,40,.12))}
+.legend{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;flex:1;min-width:150px}
+.legend li{display:flex;align-items:center;gap:9px;font-size:13px}
+.legend li i{width:11px;height:11px;border-radius:4px;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.legend li b{margin-left:auto;font-variant-numeric:tabular-nums}
+.legend li span.p{color:var(--muted);font-size:12px;width:38px;text-align:right}
+.empty{display:grid;place-items:center;min-height:140px;color:var(--muted);text-align:center;padding:20px}
+.empty .big{font-size:16px;font-weight:650;color:var(--text);margin-bottom:6px}
+.tip{position:fixed;left:0;top:0;pointer-events:none;z-index:90;background:var(--tip-bg);color:var(--tip-fg);padding:7px 10px;border-radius:9px;
+  font-size:12px;line-height:1.4;max-width:280px;white-space:pre-line;opacity:0;transition:opacity .12s;box-shadow:0 10px 24px -8px rgba(0,0,0,.4)}
+
+/* ── списки ── */
+.list{display:flex;flex-direction:column;gap:10px}
+.li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--surface-2);border:1px solid var(--border);
+  transition:transform .2s,box-shadow .2s}
+.li:hover{transform:translateY(-1px) translateZ(0);box-shadow:var(--sh-1)}
+.li .txt{flex:1;min-width:0}
+.li .txt b{display:block;font-size:14px}
+.li .txt span{display:block;font-size:12.5px;color:var(--muted);line-height:1.35}
+.li .zl{display:none;font-style:normal;font-size:12px;font-weight:700;color:var(--zi);margin-top:2px}
+.eff{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--border)}
+.eff:last-of-type{border-bottom:0}
+.eff .ico{width:34px;height:34px;border-radius:11px}
+.eff b{display:block;font-size:13.5px}
+.eff span{color:var(--muted);font-size:13px}
+.note{font-size:12px;color:var(--faint);margin-top:10px}
+.banner{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;font-weight:650;flex:1;min-width:260px;
+  color:var(--zi);background:var(--zs);border:1px solid rgba(0,0,0,.04);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.hint{display:flex;gap:8px;align-items:flex-start;font-size:13px;font-weight:600;color:var(--zi,var(--muted));background:var(--zs,transparent);
+  border-radius:11px;padding:9px 11px;margin:-2px 0 12px}
+.hint:empty{display:none}
+
+/* ── оверлеи ── */
+.overlay{position:fixed;inset:0;background:var(--overlay);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:none;z-index:50;
+  align-items:center;justify-content:center;padding:20px}
+.overlay.open{display:flex;animation:fade .2s ease both}
+@keyframes fade{from{opacity:0}}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:22px;box-shadow:var(--sh-3);width:min(940px,100%);max-height:calc(100vh - 40px);
+  display:flex;flex-direction:column;animation:pop .32s cubic-bezier(.2,.9,.3,1.15) both;overflow:hidden}
+.modal.sm{width:min(460px,100%)}
+@keyframes pop{from{opacity:0;transform:perspective(900px) translateY(16px) rotateX(6deg) scale(.97)}}
+.modal-head{display:flex;gap:8px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.modal-head h3{margin:0;font-size:15.5px;flex:1;min-width:160px;display:flex;align-items:center;gap:8px}
+.modal-body{overflow:auto;padding:20px;background:var(--surface-3)}
+.modal.sm .modal-body{background:var(--surface)}
+.modal-foot{display:flex;gap:8px;justify-content:flex-end;padding:12px 16px;border-top:1px solid var(--border)}
+.modal-body .cg-doc{box-shadow:var(--sh-2);outline:none}
+.modal-body .cg-doc:focus{box-shadow:var(--sh-2),0 0 0 3px var(--accent-soft)}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(430px,100%);transform:translateX(105%);transition:transform .38s cubic-bezier(.2,.8,.2,1);
+  z-index:60;background:var(--surface);box-shadow:var(--sh-3);display:flex;flex-direction:column;border-left:1px solid var(--border)}
+.drawer.open{transform:none}
+.drawer .modal-body{background:var(--surface);flex:1}
+.set-sec{padding:16px 0;border-bottom:1px solid var(--border)}
+.set-sec:first-child{padding-top:0}
+.set-sec h4{margin:0 0 10px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.switch{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:13.5px;margin-top:12px}
+.switch input{appearance:none;-webkit-appearance:none;width:42px;height:24px;border-radius:99px;background:var(--border-2);position:relative;cursor:pointer;transition:background .2s;flex:none}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.switch input:checked{background:var(--accent)}
+.switch input:checked::after{transform:translateX(18px)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;z-index:95;background:var(--tip-bg);color:var(--tip-fg);padding:11px 16px;
+  border-radius:13px;font-weight:600;font-size:13.5px;box-shadow:var(--sh-3);transition:opacity .25s,transform .25s;pointer-events:none;max-width:min(560px,92vw);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.err{background:var(--black);color:#fff}
+#printArea{display:none}
+
+/* ── анимации страниц ── */
+.page{animation:pageIn .45s cubic-bezier(.2,.8,.2,1) both}
+.stagger>*{animation:pageIn .55s cubic-bezier(.2,.8,.2,1) both}
+.stagger>*:nth-child(2){animation-delay:.05s}.stagger>*:nth-child(3){animation-delay:.1s}
+.stagger>*:nth-child(4){animation-delay:.15s}.stagger>*:nth-child(5){animation-delay:.2s}.stagger>*:nth-child(n+6){animation-delay:.25s}
+@keyframes pageIn{from{opacity:0;transform:translateY(12px)}}
+.skel{border-radius:14px;background:linear-gradient(90deg,var(--surface-3),var(--surface-2),var(--surface-3));background-size:200% 100%;animation:sh 1.2s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+
+
+/* ── индикаторы и сравнение (общие для сайта и панели) ── */
+.gauge{position:relative;flex:none;filter:drop-shadow(0 12px 16px rgba(16,24,40,.14))}
+.gauge .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.gauge .c b{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.gauge .c span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.gauge .arc{transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)}
+.delta-up{color:var(--ok-i);font-weight:700}.delta-down{color:var(--black-i);font-weight:700}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* ── сценарии ── */
+.cmp{display:flex;flex-direction:column;gap:12px;margin:8px 0 12px}
+.cmp .row{display:grid;grid-template-columns:minmax(110px,38%) 1fr;gap:10px;align-items:center;font-size:13px}
+.cmp .row .bar{height:26px;border-radius:9px;position:relative}
+.cmp .row .bar b{border-radius:9px}
+.cmp .row .bar em{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-style:normal;font-weight:700;font-size:12.5px;color:var(--text)}
+.savings{padding:16px;border-radius:16px;background:linear-gradient(145deg,var(--ok-s),transparent);border:1px solid var(--border);margin-top:6px}
+.savings span{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+.savings b{display:block;font-size:28px;letter-spacing:-.03em;color:var(--ok-i);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--accent);height:26px}
+
+
+/* ── знак логотипа (сайт + панель) ── */
+.mark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;flex:none;
+  background:linear-gradient(145deg,#6f9bff,#2f4fd8 70%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(0,0,0,.15),0 10px 20px -8px rgba(47,79,216,.6);
+  transform:perspective(200px) rotateX(8deg) rotateY(-8deg)}
+
+/* ChainGuard AI — раскладка сайта (index.html). Цвета, карточки, кнопки, бейджи — из theme.css. */
+#bg{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.5}
+.site{position:relative;z-index:1}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.s-head{position:sticky;top:0;z-index:30;background:var(--side);backdrop-filter:saturate(1.4) blur(16px);-webkit-backdrop-filter:saturate(1.4) blur(16px);border-bottom:1px solid var(--border)}
+.s-head .wrap{display:flex;align-items:center;gap:18px;height:68px}
+.s-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.s-logo .mark{width:36px;height:36px;border-radius:11px}
+.s-logo b{font-size:17px;letter-spacing:-.01em}.s-logo b span{color:var(--accent)}
+.s-nav{display:flex;gap:4px;margin-left:12px}
+.s-nav a{color:var(--text-2);text-decoration:none;font-weight:600;font-size:13.5px;padding:8px 11px;border-radius:10px;transition:background .2s,color .2s}
+.s-nav a:hover{background:var(--surface-3);color:var(--text)}
+.s-head .right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--accent-2),var(--accent));z-index:40}
+section.s{padding:72px 0;scroll-margin-top:70px}
+section.s+section.s{border-top:1px solid var(--border)}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.s h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.025em;line-height:1.15;margin:8px 0 10px}
+.s .lead{color:var(--muted);font-size:15.5px;line-height:1.6;max-width:720px;margin:0 0 28px}
+.hero{padding:64px 0 72px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:center}
+.hero h1{font-size:clamp(30px,4.4vw,52px);line-height:1.08;letter-spacing:-.035em;margin:16px 0}
+.hero p{color:var(--muted);font-size:16px;line-height:1.65;margin:0 0 24px;max-width:620px}
+.hero p b{color:var(--text)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:12.5px;font-weight:700;border:1px solid var(--border)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 26px}
+.stat{padding:14px 16px}
+.stat b{display:block;font-size:22px;letter-spacing:-.02em}
+.stat span{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.net .head{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px}
+.net .head h3{margin:0;flex:1;display:block}
+.net .head small{display:block;color:var(--muted);font-weight:500;font-size:12px;margin-top:3px}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;letter-spacing:.06em;padding:5px 10px;border-radius:999px;background:var(--zs);color:var(--zi);white-space:nowrap}
+.mini-kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.mini{padding:12px 13px;border-radius:14px;background:var(--surface-2);border:1px solid var(--border)}
+.mini span{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.mini b{display:block;font-size:22px;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums}
+.mods{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mod .ico{width:44px;height:44px;border-radius:14px;margin-bottom:14px}
+.mod .k{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.mod h3{margin:6px 0 8px;font-size:17px}
+.mod p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.steps{grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.step-c .step{margin-bottom:12px}
+.step-c h3{margin:0 0 6px;font-size:15.5px}
+.step-c p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55}
+.legend-z{display:flex;gap:8px;flex-wrap:wrap;margin:-12px 0 22px}
+.roi{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}
+.roi .field b{color:var(--text)}
+.inds{display:flex;flex-wrap:wrap;gap:10px}
+.inds .chip{height:38px;padding:0 16px;font-size:13.5px;cursor:default}
+.upd{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}
+.s-foot{border-top:1px solid var(--border);padding:28px 0 40px;color:var(--muted);font-size:13px}
+.s-foot .wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.s-foot a{color:var(--text-2);text-decoration:none;font-weight:600}
+.s-foot a:hover{color:var(--accent)}
+.tg-row{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:12px;flex-wrap:wrap}
+.tg-row .txt{flex:1;min-width:160px}.tg-row .txt b{display:block}.tg-row .txt span{display:block;font-size:12.5px;color:var(--muted)}
+.ver{display:flex;align-items:center;gap:12px;margin-bottom:12px}.ver b{display:block;font-size:24px;letter-spacing:-.02em}.ver span{display:block;font-size:12.5px}
+.rels{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.rel{padding:11px 13px;border-radius:13px;border:1px solid var(--border);background:var(--surface-2)}
+.rel.cur{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.rel-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.rel-head .muted{margin-left:auto;font-size:12px}
+.rel ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--text-2)}.rel li{margin:2px 0}
+.sup .head{display:flex;align-items:flex-start;gap:10px;margin-bottom:6px}
+.sup .head h4{margin:0;font-size:16px}.sup .head .cat{font-size:12.5px;color:var(--muted)}
+.sup .mid{display:flex;align-items:center;gap:16px;margin:10px 0 12px}
+.reco{margin-top:12px;font-size:13px;padding:10px 12px;border-radius:12px;background:var(--zs);color:var(--zi);font-weight:600}
+@media (max-width:1100px){.s-nav{display:none}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:920px){.hero,.roi,.upd{grid-template-columns:minmax(0,1fr)}.mods{grid-template-columns:minmax(0,1fr)}.hero{padding-top:36px}}
+@media (max-width:640px){
+  .wrap{padding:0 14px}.s-head .wrap{height:60px;gap:8px}.s-logo b{display:none}
+  .s-head .seg button{padding:0 7px;min-width:30px}.s-head .open-txt{display:none}
+  section.s{padding:48px 0}.stats{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){#bg{display:none}}
+#rating .cards{grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr))}
+
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="progress" id="progress"></div>
+<div class="site" id="site"><noscript><div style="padding:40px;text-align:center">ChainGuard AI — включите JavaScript.</div></noscript></div>
+<div class="tip" id="tip"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/* ═══════════ НАСТРОЙКИ САЙТА — меняйте только этот блок ═══════════ */
+const CONFIG = {
+  supportBot: '',            // username бота поддержки без @, например 'chainguard_support_bot'
+  channelUrl: '',            // канал обновлений, например 'https://t.me/chainguard_updates'
+  channelName: 'ChainGuard AI — обновления',
+  appUrl: '',                // адрес рабочей панели (если есть); пусто — кнопки ведут в поддержку
+  defaultTheme: 'dark',      // 'dark' | 'light' | 'system'
+  version: '2.1.0',
+  releases: [
+    {
+      "version": "2.1.0",
+      "date": "2026-12-12",
+      "notes": {
+        "ru": [
+          "Сайт в едином стиле с панелью: общая дизайн-система, живые цифры для авторизованных",
+          "Раздел «Настройки»: поддержка в Telegram и просмотр обновлений",
+          "Конфигурация через .env, готовность к деплою (Docker, Procfile)"
+        ],
+        "en": [
+          "Website redesigned to match the panel: shared design system, live figures for signed-in users",
+          "New Settings section: Telegram support and update history",
+          "Configuration via .env, deploy-ready (Docker, Procfile)"
+        ],
+        "uz": [
+          "Sayt panel bilan yagona uslubda: umumiy dizayn tizimi, avtorizatsiyadan o‘tganlar uchun jonli raqamlar",
+          "«Sozlamalar» bo‘limi: Telegram orqali yordam va yangilanishlar",
+          ".env orqali sozlash, deployga tayyor (Docker, Procfile)"
+        ]
+      }
+    },
+    {
+      "version": "2.0.0",
+      "date": "2026-12-12",
+      "notes": {
+        "ru": [
+          "Веб-интерфейс и Telegram Mini App вместо десктопного окна",
+          "Светлая и тёмная темы, языки RU / EN / UZ",
+          "Акты и претензии с печатью и сохранением в PDF"
+        ],
+        "en": [
+          "Web interface and Telegram Mini App instead of the desktop window",
+          "Light and dark themes, RU / EN / UZ languages",
+          "Reports and claims with print and PDF export"
+        ],
+        "uz": [
+          "Desktop oyna o‘rniga veb-interfeys va Telegram Mini App",
+          "Yorug‘ va qorong‘i mavzular, RU / EN / UZ tillari",
+          "Chop etish va PDF saqlash imkoniyati bilan dalolatnoma va da’volar"
+        ]
+      }
+    }
+  ]
+};
+/* ═══════════════════════════════════════════════════════════════════ */
+
+window.CG_I18N = {"ru":{"lang_name":"Русский","currency":"сум","num":{"k":"тыс","m":"млн","b":"млрд"},"defect":{"temperature":"Нарушение температурного режима","damaged":"Повреждение / брак упаковки","shortage":"Недопоставка (недостача)","expired":"Просроченный срок годности","other":"Иное расхождение"},"defect_short":{"temperature":"Температура","damaged":"Повреждение","shortage":"Недостача","expired":"Просрочка","other":"Прочее"},"zone":{"ok":"Надёжный","watch":"Под наблюдением","risk":"Зона риска","blacklist":"Чёрный список","nodata":"Нет истории"},"zone_action":{"blacklist":"Приостановить закупки без 100% инспекции, перевести заказы на резервного поставщика","risk":"Усилить входной контроль на всех точках, подготовить резервного поставщика","watch":"Выборочная усиленная проверка каждой поставки","ok":"Стандартный контроль","nodata":"Накопить историю приёмок"},"cat":{"dairy":"Молочная продукция","grocery":"Бакалея / сырьё","produce":"Фрукты и овощи","meat":"Мясо и птица","beverages":"Напитки","packaging":"Упаковка","auto":"Автозапчасти","other":"Прочее"},"site":{"nav_features":"Возможности","nav_how":"Как работает","nav_rating":"Рейтинг","nav_roi":"Экономика","nav_updates":"Обновления","open_app":"Открыть панель","hero_badge":"B2B-контроль качества поставок · Узбекистан","hero_title":"Контроль качества поставок и репутации поставщиков в реальном времени","hero_lead":"Каждый магазин, кофейня, аптека или цех работает с десятками поставщиков. ChainGuard AI превращает приёмку товара в 10-секундный цифровой протокол, пересчитывает индекс надёжности контрагентов и сам готовит акты и претензии.","stat1_v":"10 сек","stat1":"фиксация дефекта на рампе — текстом или фото","stat2_v":"15× быстрее","stat2":"акт расхождений за 1 минуту вместо 15","stat3_v":"100% сети","stat3":"мгновенное предупреждение всем точкам","cta_how":"Как это работает","live":"LIVE","demo":"ДЕМО","live_hint":"Данные из вашей chainguard.db","demo_hint":"Демо-данные. Откройте панель, чтобы работать со своими.","net_title":"Сводка сети за 90 дней","priority":"Приоритетный контроль","priority_none":"все поставщики в допустимой зоне","mod_kicker":"01 · Архитектура","mod_title":"Три контура защиты от некачественных поставок","mod_lead":"Один сервер, одна база SQLite: сайт, панель, Telegram Mini App и бот работают с одними и теми же данными.","m1_k":"Терминал приёмки","m1_t":"Приёмка за 10 секунд","m1_d":"Приёмщик фиксирует бой, недовоз или нарушение температуры и прикладывает фото накладной. Работает офлайн: локальный классификатор и база SQLite.","m2_k":"Гибридный ИИ","m2_t":"ИИ-скоринг поставщиков","m2_d":"LLM с распознаванием фото и локальный классификатор на русском, английском и узбекском. Индекс надёжности 0–100 с полураспадом событий 30 дней.","m3_k":"Авто-претензии","m3_t":"Акты, претензии и сетевой алерт","m3_d":"Акт расхождений с расчётом ущерба в сумах за минуту, печать и PDF. Все точки сети сразу получают предупреждение и чек-лист проверок.","industries":["Продуктовый ритейл и сети","HoReCa и кофейни","Аптеки и фарм-склады","Пищевые и швейные цеха","Дистрибуция и автозапчасти"],"how_kicker":"02 · Как это работает","how_title":"От рампы до претензии — четыре шага","how_lead":"ИИ предлагает, человек подтверждает: каждое решение остаётся за приёмщиком.","h1_t":"Опишите приёмку","h1_d":"Текстом или фото накладной — на русском, английском или узбекском.","h2_t":"ИИ разбирает","h2_d":"Тип дефекта, серьёзность, количество и ущерб; приёмщик проверяет и подтверждает.","h3_t":"Индекс пересчитан","h3_d":"Рейтинг поставщика и зона риска сразу обновляются для всей сети.","h4_t":"Акт и предупреждение","h4_d":"Готовый акт или претензия с печатью в PDF и рекомендации всем точкам.","rate_kicker":"03 · Скоринг","rate_title":"Индекс надёжности поставщиков","rate_formula":"50% — частота брака с учётом серьёзности, 50% — тяжесть недавних инцидентов. Окно 90 дней, полураспад 30 дней.","roi_kicker":"04 · Экономика","roi_title":"Сколько стоит проблемный поставщик","roi_lead":"Подставьте свои цифры — расчёт тот же, что в симуляторе панели.","roi_volume":"Поставок в месяц","roi_rate":"Доля поставок с браком","roi_avg":"Средний ущерб за инцидент, {cur}","roi_p1":"Магазин · 5","roi_p2":"Сеть кофеен · 40","roi_p3":"Дистрибьютор · 100","roi_current":"С текущим поставщиком","roi_reserve":"С резервным поставщиком","roi_save":"Экономия от перераспределения заказов","roi_time":"Время сотрудников на акты","roi_time_val":"−{h} ч в месяц ≈ {money}","roi_note":"Допущения: у резервного поставщика риск брака {r}% и ущерб на инцидент −{k}%; акт вручную {m} мин против {a} мин в ChainGuard.","upd_kicker":"05 · Обновления и поддержка","upd_title":"Всегда актуальная версия","sup_title":"Поддержка в Telegram","sup_text":"Вопрос по внедрению или ошибка? Напишите боту поддержки — ответим в чате.","sup_btn":"Написать в поддержку","footer_tag":"Контроль качества поставок и репутации поставщиков для ритейла и HoReCa","demo_only":"Демо-данные: так выглядит сводка сети в ChainGuard AI."},"ui":{"kpi_deliveries":"Приёмок за 90 дней","kpi_rate":"Доля с замечаниями","kpi_damage":"Ущерб от брака","kpi_recover":"Можно вернуть","deliveries_n":"{n} приёмок","no_data":"Нет данных","risk":"Риск брака","deliveries":"Приёмок","incidents":"С замечаниями","per_month":"/мес","per_year":"/год","copied":"Скопировано в буфер обмена","language":"Язык","theme":"Тема","theme_light":"Светлая","theme_dark":"Тёмная","theme_system":"Системная","ai_llm":"LLM подключён · {m}","ai_local":"Локальный режим (ключ не задан)","ai_offline":"Офлайн: локальный классификатор","ai_cool":"Нет связи с LLM — работает fallback","error":"Ошибка","incidents_lbl":"инцидентов","support_hint":"Ответим в чате Telegram","support_off":"Бот поддержки не настроен — задайте CHAINGUARD_SUPPORT_BOT в .env.","updates_title":"Обновления","upd_version":"Текущая версия","upd_released":"выпущена {d}","upd_hint":"Актуальные версии и списки изменений публикуются в канале","upd_open":"Открыть канал","upd_current":"текущая"}},"en":{"lang_name":"English","currency":"UZS","num":{"k":"K","m":"M","b":"B"},"defect":{"temperature":"Temperature regime violation","damaged":"Damage / packaging defect","shortage":"Short delivery (shortage)","expired":"Expired shelf life","other":"Other discrepancy"},"defect_short":{"temperature":"Temperature","damaged":"Damage","shortage":"Shortage","expired":"Expired","other":"Other"},"zone":{"ok":"Reliable","watch":"On watch","risk":"Risk zone","blacklist":"Blacklist","nodata":"No history"},"zone_action":{"blacklist":"Suspend purchases without 100% inspection, move orders to a backup supplier","risk":"Tighten incoming inspection at all sites, prepare a backup supplier","watch":"Selective enhanced inspection of every delivery","ok":"Standard inspection","nodata":"Build up receiving history"},"cat":{"dairy":"Dairy","grocery":"Grocery / raw materials","produce":"Fruit & vegetables","meat":"Meat & poultry","beverages":"Beverages","packaging":"Packaging","auto":"Auto parts","other":"Other"},"site":{"nav_features":"Features","nav_how":"How it works","nav_rating":"Rating","nav_roi":"Economics","nav_updates":"Updates","open_app":"Open panel","hero_badge":"B2B supply quality control · Uzbekistan","hero_title":"Real-time control of delivery quality and supplier reputation","hero_lead":"Every shop, café, pharmacy or workshop deals with dozens of suppliers. ChainGuard AI turns receiving into a 10-second digital record, recalculates each supplier's reliability score and drafts discrepancy reports and claims for you.","stat1_v":"10 sec","stat1":"to record a defect at the dock — by text or photo","stat2_v":"15× faster","stat2":"discrepancy report in 1 minute instead of 15","stat3_v":"100% of sites","stat3":"instant alert across the whole network","cta_how":"How it works","live":"LIVE","demo":"DEMO","live_hint":"Data from your chainguard.db","demo_hint":"Demo data. Open the panel to work with your own.","net_title":"Network overview, 90 days","priority":"Priority control","priority_none":"all suppliers are within the acceptable zone","mod_kicker":"01 · Architecture","mod_title":"Three layers of protection against poor deliveries","mod_lead":"One server, one SQLite database: the website, panel, Telegram Mini App and bot all work with the same data.","m1_k":"Receiving terminal","m1_t":"Receiving in 10 seconds","m1_d":"The receiver records breakage, short delivery or temperature issues and attaches a photo of the waybill. Works offline with a local classifier and SQLite.","m2_k":"Hybrid AI","m2_t":"AI supplier scoring","m2_d":"An LLM with photo recognition plus a local classifier for Russian, English and Uzbek. Reliability score 0–100 with a 30-day half-life.","m3_k":"Auto-claims","m3_t":"Reports, claims and network alerts","m3_d":"A discrepancy report with damage in UZS in one minute, ready to print or save as PDF. Every site gets an alert and a checklist at once.","industries":["Grocery retail and chains","HoReCa and cafés","Pharmacies and pharma warehouses","Food and garment workshops","Distribution and auto parts"],"how_kicker":"02 · How it works","how_title":"From the dock to the claim in four steps","how_lead":"AI suggests, people confirm: every decision stays with the receiver.","h1_t":"Describe the delivery","h1_d":"By text or a photo of the waybill — in Russian, English or Uzbek.","h2_t":"AI analyses","h2_d":"Defect type, severity, quantity and damage; the receiver reviews and confirms.","h3_t":"Score recalculated","h3_d":"The supplier's rating and risk zone update for the whole network at once.","h4_t":"Report and alert","h4_d":"A ready report or claim to print as PDF, plus recommendations for every site.","rate_kicker":"03 · Scoring","rate_title":"Supplier reliability score","rate_formula":"50% defect frequency weighted by severity, 50% severity of recent incidents. 90-day window, 30-day half-life.","roi_kicker":"04 · Economics","roi_title":"What a problem supplier costs you","roi_lead":"Enter your own numbers — the calculation matches the simulator in the panel.","roi_volume":"Deliveries per month","roi_rate":"Share of deliveries with defects","roi_avg":"Average damage per incident, {cur}","roi_p1":"Shop · 5","roi_p2":"Café chain · 40","roi_p3":"Distributor · 100","roi_current":"With the current supplier","roi_reserve":"With a backup supplier","roi_save":"Savings from reallocating orders","roi_time":"Staff time on reports","roi_time_val":"−{h} h per month ≈ {money}","roi_note":"Assumptions: the backup supplier has a {r}% defect risk and −{k}% damage per incident; a manual report takes {m} min vs {a} min in ChainGuard.","upd_kicker":"05 · Updates and support","upd_title":"Always up to date","sup_title":"Telegram support","sup_text":"Questions about rollout or found a bug? Message the support bot — we reply in the chat.","sup_btn":"Contact support","footer_tag":"Delivery quality and supplier reputation control for retail and HoReCa","demo_only":"Demo data: this is how the network overview looks in ChainGuard AI."},"ui":{"kpi_deliveries":"Deliveries, 90 days","kpi_rate":"Share with remarks","kpi_damage":"Defect damage","kpi_recover":"Recoverable","deliveries_n":"{n} deliveries","no_data":"No data","risk":"Defect risk","deliveries":"Deliveries","incidents":"With remarks","per_month":"/mo","per_year":"/yr","copied":"Copied to clipboard","language":"Language","theme":"Theme","theme_light":"Light","theme_dark":"Dark","theme_system":"System","ai_llm":"LLM connected · {m}","ai_local":"Local mode (no API key)","ai_offline":"Offline: local classifier","ai_cool":"No LLM connection — fallback active","error":"Error","incidents_lbl":"incidents","support_hint":"We reply in the Telegram chat","support_off":"Support bot is not configured — set CHAINGUARD_SUPPORT_BOT in .env.","updates_title":"Updates","upd_version":"Current version","upd_released":"released {d}","upd_hint":"New versions and changelogs are published in the channel","upd_open":"Open channel","upd_current":"current"}},"uz":{"lang_name":"O‘zbekcha","currency":"so‘m","num":{"k":"ming","m":"mln","b":"mlrd"},"defect":{"temperature":"Harorat rejimi buzilgan","damaged":"Shikastlanish / qadoq nuqsoni","shortage":"Kam yetkazib berish (kamomad)","expired":"Yaroqlilik muddati o‘tgan","other":"Boshqa nomuvofiqlik"},"defect_short":{"temperature":"Harorat","damaged":"Shikast","shortage":"Kamomad","expired":"Muddati o‘tgan","other":"Boshqa"},"zone":{"ok":"Ishonchli","watch":"Kuzatuvda","risk":"Xavf zonasi","blacklist":"Qora ro‘yxat","nodata":"Tarix yo‘q"},"zone_action":{"blacklist":"100% tekshiruvsiz xaridlarni to‘xtatish, buyurtmalarni zaxira yetkazib beruvchiga o‘tkazish","risk":"Barcha nuqtalarda kirish nazoratini kuchaytirish, zaxira yetkazib beruvchini tayyorlash","watch":"Har bir yetkazib berishni tanlab kuchaytirilgan tekshirish","ok":"Standart nazorat","nodata":"Qabul qilish tarixini to‘plash"},"cat":{"dairy":"Sut mahsulotlari","grocery":"Baqqollik / xomashyo","produce":"Meva va sabzavotlar","meat":"Go‘sht va parranda","beverages":"Ichimliklar","packaging":"Qadoqlash","auto":"Avtoehtiyot qismlar","other":"Boshqa"},"site":{"nav_features":"Imkoniyatlar","nav_how":"Qanday ishlaydi","nav_rating":"Reyting","nav_roi":"Iqtisodiyot","nav_updates":"Yangilanishlar","open_app":"Panelni ochish","hero_badge":"B2B yetkazib berish sifati nazorati · O‘zbekiston","hero_title":"Yetkazib berish sifati va yetkazib beruvchilar obro‘sini real vaqtda nazorat qilish","hero_lead":"Har bir do‘kon, qahvaxona, dorixona yoki sex o‘nlab yetkazib beruvchilar bilan ishlaydi. ChainGuard AI tovar qabulini 10 soniyalik raqamli bayonnomaga aylantiradi, kontragentlarning ishonchlilik indeksini qayta hisoblaydi va dalolatnoma hamda da’volarni o‘zi tayyorlaydi.","stat1_v":"10 soniya","stat1":"rampada nuqsonni qayd etish — matn yoki surat orqali","stat2_v":"15× tezroq","stat2":"nomuvofiqlik dalolatnomasi 15 o‘rniga 1 daqiqada","stat3_v":"Tarmoqning 100%","stat3":"barcha nuqtalarga bir zumda ogohlantirish","cta_how":"Qanday ishlaydi","live":"LIVE","demo":"DEMO","live_hint":"chainguard.db dagi ma’lumotlaringiz","demo_hint":"Demo ma’lumotlar. O‘z ma’lumotlaringiz bilan ishlash uchun panelni oching.","net_title":"90 kunlik tarmoq sharhi","priority":"Ustuvor nazorat","priority_none":"barcha yetkazib beruvchilar maqbul zonada","mod_kicker":"01 · Arxitektura","mod_title":"Sifatsiz yetkazib berishdan himoyaning uch konturi","mod_lead":"Bitta server, bitta SQLite bazasi: sayt, panel, Telegram Mini App va bot bir xil ma’lumotlar bilan ishlaydi.","m1_k":"Qabul terminali","m1_t":"10 soniyada qabul","m1_d":"Qabul qiluvchi singan, kam keltirilgan tovar yoki harorat buzilishini qayd etadi va nakladnoy suratini biriktiradi. Oflayn ishlaydi: mahalliy klassifikator va SQLite.","m2_k":"Gibrid SI","m2_t":"Yetkazib beruvchilarni SI bilan baholash","m2_d":"Suratni taniydigan LLM va rus, ingliz hamda o‘zbek tillaridagi mahalliy klassifikator. 30 kunlik yarim yemirilish bilan 0–100 ishonchlilik indeksi.","m3_k":"Avto-da’volar","m3_t":"Dalolatnomalar, da’volar va tarmoq ogohlantirishi","m3_d":"So‘mdagi zarar hisobi bilan nomuvofiqlik dalolatnomasi bir daqiqada, chop etish va PDF. Barcha nuqtalar darhol ogohlantirish va tekshiruv ro‘yxatini oladi.","industries":["Oziq-ovqat chakana savdosi va tarmoqlar","HoReCa va qahvaxonalar","Dorixonalar va farm-omborlar","Oziq-ovqat va tikuv sexlari","Distributsiya va avtoehtiyot qismlar"],"how_kicker":"02 · Qanday ishlaydi","how_title":"Rampadan da’vogacha — to‘rt qadam","how_lead":"SI taklif qiladi, inson tasdiqlaydi: har bir qaror qabul qiluvchida qoladi.","h1_t":"Qabulni tavsiflang","h1_d":"Matn yoki nakladnoy surati orqali — rus, ingliz yoki o‘zbek tilida.","h2_t":"SI tahlil qiladi","h2_d":"Nuqson turi, jiddiylik, miqdor va zarar; qabul qiluvchi tekshiradi va tasdiqlaydi.","h3_t":"Indeks qayta hisoblanadi","h3_d":"Yetkazib beruvchi reytingi va xavf zonasi butun tarmoq uchun darhol yangilanadi.","h4_t":"Dalolatnoma va ogohlantirish","h4_d":"PDF sifatida chop etishga tayyor dalolatnoma yoki da’vo va barcha nuqtalarga tavsiyalar.","rate_kicker":"03 · Skoring","rate_title":"Yetkazib beruvchilarning ishonchlilik indeksi","rate_formula":"50% — jiddiylikni hisobga olgan nuqson chastotasi, 50% — so‘nggi hodisalar og‘irligi. Oyna 90 kun, yarim yemirilish 30 kun.","roi_kicker":"04 · Iqtisodiyot","roi_title":"Muammoli yetkazib beruvchi qanchaga tushadi","roi_lead":"O‘z raqamlaringizni kiriting — hisob paneldagi simulyator bilan bir xil.","roi_volume":"Oyiga yetkazib berishlar","roi_rate":"Nuqsonli yetkazib berishlar ulushi","roi_avg":"Bir hodisaga o‘rtacha zarar, {cur}","roi_p1":"Do‘kon · 5","roi_p2":"Qahvaxonalar tarmog‘i · 40","roi_p3":"Distribyutor · 100","roi_current":"Joriy yetkazib beruvchi bilan","roi_reserve":"Zaxira yetkazib beruvchi bilan","roi_save":"Buyurtmalarni qayta taqsimlashdan tejash","roi_time":"Xodimlarning dalolatnomalarga vaqti","roi_time_val":"oyiga −{h} soat ≈ {money}","roi_note":"Taxminlar: zaxira yetkazib beruvchida nuqson xavfi {r}%, bir hodisaga zarar −{k}%; qo‘lda dalolatnoma {m} daqiqa, ChainGuard’da {a} daqiqa.","upd_kicker":"05 · Yangilanishlar va yordam","upd_title":"Har doim dolzarb versiya","sup_title":"Telegram orqali yordam","sup_text":"Joriy etish bo‘yicha savol yoki xato bormi? Yordam botiga yozing — chatda javob beramiz.","sup_btn":"Yordamga yozish","footer_tag":"Chakana savdo va HoReCa uchun yetkazib berish sifati va yetkazib beruvchilar obro‘si nazorati","demo_only":"Demo ma’lumotlar: ChainGuard AI’da tarmoq sharhi shunday ko‘rinadi."},"ui":{"kpi_deliveries":"90 kunda qabullar","kpi_rate":"Izohli ulush","kpi_damage":"Nuqsondan zarar","kpi_recover":"Qaytarish mumkin","deliveries_n":"{n} ta qabul","no_data":"Ma’lumot yo‘q","risk":"Nuqson xavfi","deliveries":"Qabullar","incidents":"Izohli","per_month":"/oy","per_year":"/yil","copied":"Buferga nusxalandi","language":"Til","theme":"Mavzu","theme_light":"Yorug‘","theme_dark":"Qorong‘i","theme_system":"Tizim","ai_llm":"LLM ulangan · {m}","ai_local":"Mahalliy rejim (kalit yo‘q)","ai_offline":"Oflayn: mahalliy klassifikator","ai_cool":"LLM bilan aloqa yo‘q — fallback ishlamoqda","error":"Xato","incidents_lbl":"hodisa","support_hint":"Telegram chatida javob beramiz","support_off":"Yordam boti sozlanmagan — .env faylida CHAINGUARD_SUPPORT_BOT ni kiriting.","updates_title":"Yangilanishlar","upd_version":"Joriy versiya","upd_released":"{d} da chiqarilgan","upd_hint":"Yangi versiyalar va o‘zgarishlar ro‘yxati kanalda e’lon qilinadi","upd_open":"Kanalni ochish","upd_current":"joriy"}}};
+</script>
+<script>
+/* ChainGuard AI — общее ядро для сайта (index.html) и панели (app.html):
+   иконки, хранилище настроек, язык/тема, форматирование чисел и сумм, API-клиент,
+   3D-наклон карточек, подсказки и SVG-графики. Переводы приходят с сервера в /i18n.js. */
+'use strict';
+const I18N = window.CG_I18N;
+const ICONS = {
+  send:'<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/>',
+  bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
+  tag:'<path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/>',
+  life:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m4.93 4.93 4.24 4.24M14.83 14.83l4.24 4.24M14.83 9.17l4.24-4.24M4.93 19.07l4.24-4.24"/>',
+  ext:'<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/>',
+  user:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  layers:'<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>',
+  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  dash:'<rect x="3" y="3" width="7" height="9" rx="1.6"/><rect x="14" y="3" width="7" height="5" rx="1.6"/><rect x="14" y="12" width="7" height="9" rx="1.6"/><rect x="3" y="16" width="7" height="5" rx="1.6"/>',
+  recv:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
+  sup:'<path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+  fc:'<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>',
+  scen:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+  jour:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>',
+  moon:'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+  system:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
+  spark:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/>',
+  camera:'<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  alert:'<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/>',
+  download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/>',
+  printer:'<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+  copy:'<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+  x:'<path d="M18 6 6 18M6 6l12 12"/>', plus:'<path d="M12 5v14M5 12h14"/>',
+  shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+  wallet:'<path d="M20 12V8H6a2 2 0 0 1 0-4h12v4"/><path d="M4 6v12a2 2 0 0 0 2 2h14v-4"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/>',
+  percent:'<path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>',
+  undo:'<path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/>',
+  box:'<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05M12 22.08V12"/>',
+  play:'<path d="M6 4l14 8-14 8z"/>', trash:'<path d="M3 6h18M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6M9 6V4h6v2"/>',
+  clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>', key:'<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/>',
+  search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>', file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/>',
+  db:'<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>',
+  globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+  trend_down:'<path d="M3 7l6 6 4-4 8 8"/><path d="M14 17h7v-7"/>'
+};
+
+ICONS.set = ICONS.gear;
+
+// ───────── утилиты ─────────
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon = (n, s = 18) => `<svg class="i" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n] || ''}</svg>`;
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+let TG = null;
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) {
+    try { localStorage.setItem(k, v); } catch (e) {}
+    if (TG && TG.CloudStorage && TG.isVersionAtLeast && TG.isVersionAtLeast('6.9')) { try { TG.CloudStorage.setItem(k, String(v)); } catch (e) {} }
+  }
+};
+// Общее состояние: язык и тема одинаковы для сайта и панели (ключи cg_lang / cg_theme)
+const S = { lang: 'ru', themePref: document.documentElement.dataset.defaultTheme || 'dark', boot: null, ai: null, meta: null, lastError: '' };
+(function initPrefs() {
+  const l = store.get('cg_lang'); if (l && I18N[l]) S.lang = l;
+  else { const n = (navigator.language || 'ru').slice(0, 2); if (I18N[n]) S.lang = n; }
+  const th = store.get('cg_theme'); if (['light', 'dark', 'system'].includes(th)) S.themePref = th;
+})();
+// ID сессии браузера — для обращений в поддержку (без персональных данных)
+const SID = (() => { let v = store.get('cg_sid'); if (!v || !/^[a-z0-9]{8}$/.test(v)) { v = Math.random().toString(36).slice(2, 10).padEnd(8, '0'); store.set('cg_sid', v); } return v; })();
+// Точки расширения для конкретной страницы (например, диалог ключа доступа в панели)
+const CG_HOOKS = { onUnauthorized: null };
+const t = (k, v) => {
+  let s = (I18N[S.lang] && I18N[S.lang].ui[k]) ?? I18N.ru.ui[k] ?? k;
+  if (v) s = s.replace(/\{(\w+)\}/g, (_, n) => (v[n] ?? ''));
+  return s;
+};
+const L = (g, k) => (I18N[S.lang]?.[g]?.[k]) ?? (I18N.ru[g]?.[k]) ?? (k ?? '—');
+const bl = name => S.lang === 'ru' ? name : (S.boot?.branch_i18n?.[name]?.[S.lang] ?? name);
+const nf = (v, d = 0) => {
+  const n = Number(v) || 0, s = Math.abs(n).toFixed(d), [a, b] = s.split('.');
+  const ip = a.replace(/\B(?=(\d{3})+(?!\d))/g, S.lang === 'en' ? ',' : ' ');
+  return (n < 0 ? '−' : '') + ip + (b ? (S.lang === 'en' ? '.' : ',') + b : '');
+};
+const cur = () => I18N[S.lang].currency;
+const money = v => `${nf(v)} ${cur()}`;
+const smoney = v => {
+  const x = Math.abs(+v || 0), N = I18N[S.lang].num, sep = S.lang === 'en' ? '' : ' ';
+  let s;
+  if (x >= 1e9) s = nf(x / 1e9, 1) + sep + N.b; else if (x >= 1e6) s = nf(x / 1e6, 1) + sep + N.m;
+  else if (x >= 1e4) s = nf(x / 1e3, 0) + sep + N.k; else s = nf(x, 0);
+  return (v < 0 ? '−' : '') + s + ' ' + cur();
+};
+const pad = n => String(n).padStart(2, '0');
+const toDate = s => { const d = new Date(String(s).replace(' ', 'T')); return isNaN(d) ? null : d; };
+const fDate = s => { const d = toDate(s); return d ? `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}` : '—'; };
+const fDay = s => { const d = toDate(s); return d ? `${pad(d.getDate())}.${pad(d.getMonth() + 1)}` : '—'; };
+const fDT = s => { const d = toDate(s); return d ? `${fDate(s)} ${pad(d.getHours())}:${pad(d.getMinutes())}` : '—'; };
+const zoneBadge = z => `<span class="badge z-${esc(z)}"><i></i>${esc(L('zone', z))}</span>`;
+const zoneFor = v => v >= 75 ? 'ok' : v >= 55 ? 'watch' : v >= 35 ? 'risk' : 'blacklist';
+
+function toast(msg, err) {
+  const el = $('#toast'); el.textContent = msg; el.className = 'toast show' + (err ? ' err' : '');
+  clearTimeout(toast._t); toast._t = setTimeout(() => { el.className = 'toast' + (err ? ' err' : ''); }, err ? 4200 : 2600);
+  if (TG && TG.HapticFeedback) { try { TG.HapticFeedback.notificationOccurred(err ? 'error' : 'success'); } catch (e) {} }
+}
+
+const fail = e => {
+  if (String(e && e.message) === 'unauthorized') return;
+  S.lastError = `${new Date().toISOString()} ${e && e.message || e}`;
+  toast(t('error') + ': ' + (e && e.message || e), true);
+};
+window.addEventListener('error', e => { S.lastError = `${new Date().toISOString()} ${e.message}`; });
+
+function openExternal(url) {
+  if (!url) return;
+  if (TG) { try { if (/^https:\/\/t\.me\//.test(url) && TG.openTelegramLink) TG.openTelegramLink(url); else TG.openLink(url); return; } catch (e) {} }
+  window.open(url, '_blank', 'noopener');
+}
+async function copyText(text, okMsg) {
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (x) {} ta.remove(); }
+  toast(okMsg || t('copied'));
+}
+
+// ───────── тема и язык ─────────
+function resolvedTheme() {
+  if (S.themePref === 'system') return TG ? (TG.colorScheme === 'dark' ? 'dark' : 'light') : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  return S.themePref === 'dark' ? 'dark' : 'light';
+}
+function applyTheme() {
+  const th = resolvedTheme(), bg = th === 'dark' ? '#0a0f1d' : '#f3f5fa';
+  document.documentElement.dataset.theme = th;
+  const m = $('meta[name=theme-color]'); if (m) m.content = bg;
+  if (TG) { try { TG.setHeaderColor(bg); TG.setBackgroundColor(bg); if (TG.setBottomBarColor) TG.setBottomBarColor(bg); } catch (e) {} }
+}
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => { if (S.themePref === 'system') applyTheme(); });
+
+// ───────── каркас: меню, шапка, таб-бар ─────────
+function aiInfo() {
+  const a = S.ai || { mode: 'local' };
+  if (a.mode === 'llm') return { z: 'ok', text: t('ai_llm', { m: a.model }) };
+  if (a.mode === 'offline') return { z: 'watch', text: t('ai_offline') };
+  if (a.mode === 'cooldown') return { z: 'risk', text: t('ai_cool') };
+  return { z: 'watch', text: t('ai_local') };
+}
+function langSeg() {
+  return `<div class="seg" role="group" aria-label="${esc(t('language'))}">${['ru', 'en', 'uz'].map(l =>
+    `<button data-lang="${l}" class="${S.lang === l ? 'on' : ''}" title="${esc(I18N[l].lang_name)}">${l.toUpperCase()}</button>`).join('')}</div>`;
+}
+function themeSeg(withText) {
+  return `<div class="seg" role="group" aria-label="${esc(t('theme'))}">${[['light', 'sun'], ['dark', 'moon'], ['system', 'system']].map(([v, ic]) =>
+    `<button data-theme-set="${v}" class="${S.themePref === v ? 'on' : ''}" title="${esc(t('theme_' + v))}">${icon(ic, 15)}${withText ? esc(t('theme_' + v)) : ''}</button>`).join('')}</div>`;
+}
+
+// ───────── 3D-наклон карточек, подсказки, счётчики ─────────
+let tiltEl = null;
+function resetTilt(el) { if (el) { el.style.transform = ''; } }
+if (finePointer && !reduceMotion) {
+  document.addEventListener('pointermove', e => {
+    const c = e.target.closest ? e.target.closest('.tilt') : null;
+    if (c !== tiltEl) { resetTilt(tiltEl); tiltEl = c; }
+    if (!c) return;
+    const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    const k = Math.min(1, 380 / Math.max(r.width, r.height));
+    c.style.transform = `perspective(1000px) rotateX(${(-y * 7 * k).toFixed(2)}deg) rotateY(${(x * 8 * k).toFixed(2)}deg) translateY(-4px)`;
+    c.style.setProperty('--gx', ((x + .5) * 100).toFixed(1) + '%'); c.style.setProperty('--gy', ((y + .5) * 100).toFixed(1) + '%');
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => { resetTilt(tiltEl); tiltEl = null; });
+}
+const tipEl = $('#tip');
+document.addEventListener('pointerover', e => {
+  const el = e.target.closest ? e.target.closest('[data-tip]') : null;
+  if (!el) { tipEl.style.opacity = 0; return; }
+  tipEl.textContent = el.getAttribute('data-tip'); tipEl.style.opacity = 1;
+});
+document.addEventListener('pointermove', e => {
+  if (tipEl.style.opacity !== '1') return;
+  const w = tipEl.offsetWidth, h = tipEl.offsetHeight;
+  let x = e.clientX + 14, y = e.clientY - h - 12;
+  if (x + w > innerWidth - 8) x = e.clientX - w - 14; if (y < 8) y = e.clientY + 18;
+  tipEl.style.transform = `translate(${x}px,${y}px)`;
+}, { passive: true });
+function countUp(root) {
+  $$('[data-count]', root).forEach(el => {
+    const to = +el.dataset.count, fmt = el.dataset.fmt, f = v => fmt === 'smoney' ? smoney(v) : fmt === 'pct' ? nf(v, 0) + '%' : nf(v);
+    if (reduceMotion || !isFinite(to)) { el.textContent = f(to); return; }
+    const t0 = performance.now(), dur = 900;
+    const step = now => { const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = f(to * e); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+}
+
+// ───────── графики (SVG, адаптивные; цвета — через CSS-переменные темы) ─────────
+const charts = new Map();
+const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(entries => {
+  for (const en of entries) { const c = charts.get(en.target); if (c && Math.abs(en.contentRect.width - c.w) > 2) { c.w = en.contentRect.width; c.draw(false); } }
+}) : null;
+function chart(el, draw) {
+  if (!el) return;
+  const c = { w: el.clientWidth, draw: anim => { el.innerHTML = draw(el.clientWidth || 320, anim && !reduceMotion); } };
+  charts.set(el, c); if (ro) ro.observe(el); c.draw(true);
+}
+const emptyChart = () => `<div class="empty"><div><div class="big">${esc(t('no_data'))}</div></div></div>`;
+const trunc = (s, px) => { const n = Math.max(4, Math.floor(px / 7)); s = String(s); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
+function hbars(items, fmt) {
+  return (w, anim) => {
+    const mx = Math.max(0, ...items.map(i => i.value));
+    if (!items.length || mx <= 0) return emptyChart();
+    const rowH = 38, labW = Math.min(150, w * .36), valW = 92, trackW = Math.max(40, w - labW - valW), h = items.length * rowH;
+    let s = `<svg width="${w}" height="${h}" role="img">`;
+    items.forEach((it, i) => {
+      const cy = i * rowH + rowH / 2, bh = 14, bw = Math.max(4, trackW * it.value / mx);
+      s += `<text x="0" y="${cy + 4}">${esc(trunc(it.label, labW - 8))}</text>`;
+      s += `<rect class="track" x="${labW}" y="${cy - bh / 2}" width="${trackW - 10}" height="${bh}" rx="4"/>`;
+      s += `<rect class="mk ${anim ? 'gx' : ''}" x="${labW}" y="${cy - bh / 2}" width="${Math.min(bw, trackW - 10)}" height="${bh}" rx="4" style="fill:${it.color};animation-delay:${i * 70}ms" data-tip="${esc(it.tip || '')}"/>`;
+      s += `<text class="val" x="${w}" y="${cy + 4}" text-anchor="end">${esc(fmt(it.value))}</text>`;
+    });
+    return s + '</svg>';
+  };
+}
+function donut(items, centerLabel) {
+  return (w, anim) => {
+    const total = items.reduce((a, b) => a + b.value, 0);
+    if (!total) return emptyChart();
+    const size = Math.max(120, Math.min(168, w * .44)), r = size / 2 - 14, C = 2 * Math.PI * r, sw = 22;
+    let off = 0, arcs = '';
+    items.forEach((it, i) => {
+      const len = C * it.value / total, gap = items.length > 1 ? Math.min(3, len / 3) : 0;
+      arcs += `<circle class="mk" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke-width="${sw}" style="stroke:${it.color}"
+        stroke-dasharray="${Math.max(0, len - gap)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 ${size / 2} ${size / 2})" data-tip="${esc(it.tip)}">
+        ${anim ? `<animate attributeName="stroke-dasharray" from="0 ${C}" to="${Math.max(0, len - gap)} ${C}" dur=".9s" begin="${i * .08}s" fill="freeze" calcMode="spline" keySplines=".2 .8 .2 1"/>` : ''}</circle>`;
+      off += len;
+    });
+    const legend = items.map(it => `<li data-tip="${esc(it.tip)}"><i style="background:${it.color}"></i><span>${esc(it.label)}</span><b>${nf(it.value)}</b><span class="p">${Math.round(100 * it.value / total)}%</span></li>`).join('');
+    return `<div class="donut"><svg width="${size}" height="${size}"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke-width="${sw}" style="stroke:var(--surface-3)"/>${arcs}
+      <text x="${size / 2}" y="${size / 2 + 2}" text-anchor="middle" style="font-size:24px;font-weight:800;fill:var(--text)">${nf(total)}</text>
+      <text x="${size / 2}" y="${size / 2 + 20}" text-anchor="middle" class="ax">${esc(centerLabel)}</text></svg><ul class="legend">${legend}</ul></div>`;
+  };
+}
+function vbars(labels, values, tips, color) {
+  return (w, anim) => {
+    const mx = Math.max(0, ...values);
+    if (!values.length || mx <= 0) return emptyChart();
+    const h = 210, top = 18, bot = 26, ph = h - top - bot, cw = w / values.length, bw = Math.min(34, cw * .56);
+    const maxI = values.indexOf(mx), lastI = values.length - 1;
+    let s = `<svg width="${w}" height="${h}" role="img">`;
+    [.5, 1].forEach(g => { const y = top + ph * (1 - g); s += `<line class="gl" x1="0" x2="${w}" y1="${y}" y2="${y}"/><text class="ax" x="0" y="${y - 4}">${nf(mx * g)}</text>`; });
+    values.forEach((v, i) => {
+      const bh = v ? Math.max(3, ph * v / mx) : 0, x = i * cw + (cw - bw) / 2, y = top + ph - bh, r = Math.min(4, bh / 2, bw / 2);
+      if (bh) s += `<path class="mk ${anim ? 'gy' : ''}" style="fill:${color};animation-delay:${i * 60}ms" data-tip="${esc(tips[i])}"
+        d="M${x},${y + r} a${r},${r} 0 0 1 ${r},-${r} h${bw - 2 * r} a${r},${r} 0 0 1 ${r},${r} V${top + ph} H${x} Z"/>`;
+      s += `<rect x="${i * cw}" y="${top}" width="${cw}" height="${ph}" fill="transparent" data-tip="${esc(tips[i])}"/>`;
+      if ((i === maxI || i === lastI) && v) s += `<text class="val" x="${x + bw / 2}" y="${y - 6}" text-anchor="middle">${nf(v)}</text>`;
+      s += `<text class="ax" x="${x + bw / 2}" y="${h - 6}" text-anchor="middle">${esc(labels[i])}</text>`;
+    });
+    return s + `<line class="base" x1="0" x2="${w}" y1="${top + ph}" y2="${top + ph}"/></svg>`;
+  };
+}
+function lineChart(points, fc) {
+  return (w, anim) => {
+    const pts = points.filter(p => p.n >= 3);
+    if (pts.length < 2) return emptyChart();
+    const h = 200, l = 30, r = 54, top = 12, bot = 24, n = pts.length + (fc ? 1 : 0), pw = w - l - r, ph = h - top - bot;
+    const X = i => l + (n > 1 ? pw * i / (n - 1) : pw / 2), Y = v => top + ph * (1 - v / 100);
+    let s = `<svg width="${w}" height="${h}" role="img">`;
+    [[75, 100, 'ok'], [55, 75, 'watch'], [35, 55, 'risk'], [0, 35, 'black']].forEach(([a, b, z]) => {
+      s += `<rect x="${l}" y="${Y(b)}" width="${pw}" height="${Y(a) - Y(b)}" style="fill:var(--${z}-s);opacity:.55"/>`;
+    });
+    [35, 55, 75].forEach(g => { s += `<line class="gl" x1="${l}" x2="${l + pw}" y1="${Y(g)}" y2="${Y(g)}"/><text class="ax" x="${l - 6}" y="${Y(g) + 4}" text-anchor="end">${g}</text>`; });
+    const d = pts.map((p, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(p.value).toFixed(1)}`).join(' ');
+    s += `<path d="${d}" fill="none" style="stroke:var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" class="${anim ? 'draw' : ''}"/>`;
+    if (fc) {
+      const li = pts.length - 1, fz = zoneFor(fc.value);
+      s += `<path d="M${X(li)},${Y(pts[li].value)} L${X(li + 1)},${Y(fc.value)}" fill="none" style="stroke:var(--${fz === 'blacklist' ? 'black' : fz})" stroke-width="2.5" stroke-dasharray="5 5"/>`;
+      s += `<circle cx="${X(li + 1)}" cy="${Y(fc.value)}" r="5" style="fill:var(--surface);stroke:var(--${fz === 'blacklist' ? 'black' : fz})" stroke-width="2.5" data-tip="${esc(fc.tip)}"/>`;
+      s += `<text class="val" x="${X(li + 1) + 9}" y="${Y(fc.value) + 4}">${nf(fc.value)}</text>`;
+      s += `<text class="ax" x="${X(li + 1)}" y="${h - 6}" text-anchor="middle">${esc(fc.label)}</text>`;
+    }
+    pts.forEach((p, i) => {
+      s += `<circle class="mk" cx="${X(i)}" cy="${Y(p.value)}" r="4.5" style="fill:var(--accent);stroke:var(--surface)" stroke-width="2" data-tip="${esc(fDate(p.date) + ': ' + nf(p.value) + '/100\n' + t('deliveries_n', { n: p.n }))}"/>`;
+      if (i % Math.ceil(pts.length / 6) === 0 || i === pts.length - 1) s += `<text class="ax" x="${X(i)}" y="${h - 6}" text-anchor="middle">${fDay(p.date)}</text>`;
+    });
+    const lp = pts[pts.length - 1];
+    if (!fc) s += `<text class="val" x="${X(pts.length - 1) + 9}" y="${Y(lp.value) + 4}">${nf(lp.value)}</text>`;
+    return s + '</svg>';
+  };
+}
+function spark(values, color) {
+  return (w) => {
+    const h = 34, mx = Math.max(1, ...values), n = values.length;
+    if (n < 2) return '';
+    const X = i => 4 + (w - 8) * i / (n - 1), Y = v => 3 + (h - 6) * (1 - v / mx);
+    const d = values.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+    const id = 'g' + Math.random().toString(36).slice(2, 8);
+    return `<svg width="${w}" height="${h}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:${color};stop-opacity:.28"/><stop offset="1" style="stop-color:${color};stop-opacity:0"/></linearGradient></defs>
+      <path d="${d} L${X(n - 1)},${h} L${X(0)},${h} Z" fill="url(#${id})"/><path d="${d}" fill="none" style="stroke:${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="${X(n - 1)}" cy="${Y(values[n - 1])}" r="3" style="fill:${color}"/></svg>`;
+  };
+}
+function gauge(value, zone, size = 132, label = '') {
+  const r = size / 2 - 11, C = 2 * Math.PI * r, off = C * (1 - Math.max(0, Math.min(100, value)) / 100);
+  const id = 'gg' + Math.random().toString(36).slice(2, 8);
+  return `<div class="gauge z-${zone}" style="width:${size}px;height:${size}px">
+    <svg width="${size}" height="${size}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--zc);stop-opacity:.65"/><stop offset="1" style="stop-color:var(--zc)"/></linearGradient></defs>
+    <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke-width="12" style="stroke:var(--surface-3)"/>
+    <circle class="arc" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke-width="12" stroke-linecap="round" stroke="url(#${id})"
+      stroke-dasharray="${C}" stroke-dashoffset="${reduceMotion ? off : C}" data-off="${off}" transform="rotate(-90 ${size / 2} ${size / 2})"/></svg>
+    <div class="c"><div><b style="color:var(--zi)">${nf(value)}</b><span>${esc(label || '/ 100')}</span></div></div></div>`;
+}
+function animateGauges(root) { requestAnimationFrame(() => requestAnimationFrame(() => $$('.gauge .arc', root).forEach(a => a.setAttribute('stroke-dashoffset', a.dataset.off)))); }
+
+
+</script>
+<script>
+/* ChainGuard AI — сайт (index.html). Использует общее ядро common.js и те же компоненты, что панель.
+   Живые цифры подтягиваются из /api/* только для авторизованных (локально или с ключом доступа);
+   публичный посетитель видит помеченные демо-данные — данные сети наружу не уходят. */
+(() => {
+'use strict';
+const T = (k, v) => {
+  let s = (I18N[S.lang].site && I18N[S.lang].site[k]) ?? I18N.ru.site[k] ?? k;
+  if (v) s = s.replace(/\{(\w+)\}/g, (_, n) => (v[n] ?? ''));
+  return s;
+};
+const supLink = () => CONFIG.supportBot ? `https://t.me/${CONFIG.supportBot}?start=support_${SID}` : '';
+const ctaTop = () => CONFIG.appUrl
+  ? `<a class="btn primary" href="${esc(CONFIG.appUrl)}">${icon('arrow', 16)}<span class="open-txt">${esc(T('open_app'))}</span></a>`
+  : (CONFIG.supportBot ? `<a class="btn primary" href="${esc(supLink())}" target="_blank" rel="noopener">${icon('send', 16)}<span class="open-txt">${esc(T('sup_btn'))}</span></a>` : '');
+const ctaMain = () => CONFIG.appUrl
+  ? `<a class="btn primary lg" href="${esc(CONFIG.appUrl)}">${icon('dash', 18)} ${esc(T('open_app'))}</a>`
+  : (CONFIG.supportBot ? `<a class="btn primary lg" href="${esc(supLink())}" target="_blank" rel="noopener">${icon('send', 18)} ${esc(T('sup_btn'))}</a>` : '');
+const DEMO = {
+  dash: { deliveries: 96, incidents: 35, rate: 36.5, damage: 31700000, recover: 15850000, risky: ['Farg‘ona Meva', 'Toshkent Sut'],
+    defects: [{ type: 'temperature', count: 11 }, { type: 'damaged', count: 9 }, { type: 'expired', count: 7 }, { type: 'shortage', count: 5 }, { type: 'other', count: 3 }] },
+  sups: [
+    { supplier: 'Farg‘ona Meva', category: 'produce', reliability: 33, risk_pct: 38, zone: 'blacklist', deliveries: 21, incidents: 12 },
+    { supplier: 'Toshkent Sut', category: 'dairy', reliability: 46, risk_pct: 29, zone: 'risk', deliveries: 28, incidents: 12 },
+    { supplier: 'UzPack Servis', category: 'packaging', reliability: 67, risk_pct: 21, zone: 'watch', deliveries: 22, incidents: 6 },
+    { supplier: 'Samarqand Un', category: 'grocery', reliability: 89, risk_pct: 7, zone: 'ok', deliveries: 25, incidents: 3 }]
+};
+const CAT_COLORS = { temperature: 'var(--c1)', damaged: 'var(--c2)', shortage: 'var(--c3)', expired: 'var(--c4)', other: 'var(--c5)' };
+const LIVE = null;   // статический сайт: всегда демо-цифры
+const roi = { volume: 25, rate: 30, avg: 450000 };
+
+function setLang(v) { if (!I18N[v]) return; S.lang = v; store.set('cg_lang', v); document.documentElement.lang = v; render(false); }
+function setTheme(v) { S.themePref = v; store.set('cg_theme', v); applyTheme(); render(false); }
+
+// ───────── разметка ─────────
+const header = () => `<header class="s-head"><div class="wrap">
+  <a class="s-logo" href="#top"><div class="mark">${icon('shield', 19)}</div><b>ChainGuard <span>AI</span></b></a>
+  <nav class="s-nav">${['features', 'how', 'rating', 'roi', 'updates'].map(k => `<a href="#${k}">${esc(T('nav_' + k))}</a>`).join('')}</nav>
+  <div class="right">${langSeg()}${themeSeg(false)}${ctaTop()}</div>
+</div></header>`;
+
+function hero() {
+  const d = LIVE ? LIVE.dash : DEMO.dash, isLive = !!LIVE;
+  const risky = d.risky && d.risky.length ? d.risky.join(', ') : T('priority_none');
+  return `<div class="wrap hero" id="top">
+    <div class="stagger">
+      <span class="pill">${icon('shield', 14)} ${esc(T('hero_badge'))}</span>
+      <h1>${esc(T('hero_title'))}</h1>
+      <p>${esc(T('hero_lead'))}</p>
+      <div class="stats">${[1, 2, 3].map(i => `<div class="card stat tilt"><b>${esc(T('stat' + i + '_v'))}</b><span>${esc(T('stat' + i))}</span></div>`).join('')}</div>
+      <div class="cta">${ctaMain()}
+        <a class="btn lg" href="#how">${icon('play', 15)} ${esc(T('cta_how'))}</a></div>
+    </div>
+    <section class="card net tilt">
+      <div class="head"><h3>${esc(T('net_title'))}<small>${esc(T(CONFIG.appUrl ? 'demo_hint' : 'demo_only'))}</small></h3>
+        <span class="live z-${isLive ? 'ok' : 'watch'}"><span class="dot ${isLive ? 'pulse' : ''}"></span>${esc(T(isLive ? 'live' : 'demo'))}</span></div>
+      <div class="mini-kpis">
+        <div class="mini"><span>${esc(t('kpi_deliveries'))}</span><b data-count="${d.deliveries}">0</b></div>
+        <div class="mini z-${d.rate >= 30 ? 'blacklist' : d.rate >= 15 ? 'watch' : 'ok'}"><span>${esc(t('kpi_rate'))}</span><b style="color:var(--zi)" data-count="${d.rate}" data-fmt="pct">0</b></div>
+        <div class="mini"><span>${esc(t('kpi_damage'))}</span><b data-count="${d.damage}" data-fmt="smoney">0</b></div>
+        <div class="mini z-ok"><span>${esc(t('kpi_recover'))}</span><b style="color:var(--zi)" data-count="${d.recover}" data-fmt="smoney">0</b></div>
+      </div>
+      <div class="chart" id="heroDonut"></div>
+      <div class="hint z-${d.risky && d.risky.length ? 'blacklist' : 'ok'}" style="margin:14px 0 0">${icon('alert', 16)}<span><b>${esc(T('priority'))}:</b> ${esc(risky)}</span></div>
+    </section></div>`;
+}
+const modules = () => `<section class="s" id="features"><div class="wrap">
+  <div class="kicker">${esc(T('mod_kicker'))}</div><h2>${esc(T('mod_title'))}</h2><p class="lead">${esc(T('mod_lead'))}</p>
+  <div class="grid mods stagger">${[['recv', 'var(--accent)'], ['spark', 'var(--c3)'], ['file', 'var(--risk)']].map(([ic, c], i) => `
+    <section class="card mod tilt"><div class="ico" style="--ic:${c}">${icon(ic, 22)}</div><div class="k">${esc(T('m' + (i + 1) + '_k'))}</div>
+      <h3>${esc(T('m' + (i + 1) + '_t'))}</h3><p>${esc(T('m' + (i + 1) + '_d'))}</p></section>`).join('')}</div>
+  <div class="inds" style="margin-top:6px">${(I18N[S.lang].site.industries || I18N.ru.site.industries).map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div>
+</div></section>`;
+const how = () => `<section class="s" id="how"><div class="wrap">
+  <div class="kicker">${esc(T('how_kicker'))}</div><h2>${esc(T('how_title'))}</h2><p class="lead">${esc(T('how_lead'))}</p>
+  <div class="grid steps stagger">${[1, 2, 3, 4].map(i => `<section class="card step-c tilt"><span class="step">${i}</span>
+    <h3>${esc(T('h' + i + '_t'))}</h3><p>${esc(T('h' + i + '_d'))}</p></section>`).join('')}</div>
+</div></section>`;
+function rating() {
+  const sups = LIVE && LIVE.sups.length ? LIVE.sups : DEMO.sups;
+  const card = s => `<section class="card sup tilt z-${s.zone}">
+    <div class="head"><div style="flex:1;min-width:0"><h4>${esc(s.supplier)}</h4><div class="cat">${esc(L('cat', s.category))}</div></div>${zoneBadge(s.zone)}</div>
+    <div class="mid">${gauge(s.reliability, s.zone, 96, '/ 100')}<div style="flex:1;min-width:0">
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span class="muted">${esc(t('risk'))}</span><b>${nf(s.risk_pct)}%</b></div>
+      <div class="bar z-blacklist"><b style="width:${Math.min(100, s.risk_pct)}%"></b></div>
+      <div class="muted" style="font-size:12.5px;margin-top:8px">${esc(t('deliveries'))}: <b>${s.deliveries}</b> · ${esc(t('incidents'))}: <b>${s.incidents}</b></div></div></div>
+    <div class="reco">${esc(L('zone_action', s.zone))}</div></section>`;
+  return `<section class="s" id="rating"><div class="wrap">
+    <div class="kicker">${esc(T('rate_kicker'))}</div><h2>${esc(T('rate_title'))}</h2><p class="lead">${esc(T('rate_formula'))}</p>
+    <div class="legend-z">${[['ok', '75–100'], ['watch', '55–74'], ['risk', '35–54'], ['blacklist', '< 35']].map(([z, r]) =>
+      `<span class="badge z-${z}"><i></i>${esc(L('zone', z))} · ${r}</span>`).join('')}</div>
+    <div class="grid cards stagger">${sups.slice(0, 4).map(card).join('')}</div>
+    <p class="note">${esc(T(CONFIG.appUrl ? 'demo_hint' : 'demo_only'))}</p>
+  </div></section>`;
+}
+function roiCalc() {
+  const A = (S.meta && S.meta.assumptions) || { reserve_risk: .05, reserve_k: .7, manual_min: 15, ai_min: 1, hour_cost: 30000 };
+  const cur = roi.volume * roi.rate / 100 * roi.avg, res = roi.volume * A.reserve_risk * roi.avg * A.reserve_k;
+  const hours = roi.volume * roi.rate / 100 * (A.manual_min - A.ai_min) / 60;
+  return { A, cur, res, save: Math.max(0, cur - res), hours, hoursMoney: hours * A.hour_cost };
+}
+function roiResult() {
+  const r = roiCalc(), mx = Math.max(r.cur, r.res, 1);
+  return `<div class="cmp">
+      <div class="row"><span><b>${esc(T('roi_current'))}</b></span><div class="bar z-blacklist"><b style="width:${100 * r.cur / mx}%"></b><em>${esc(smoney(r.cur))}${esc(t('per_month'))}</em></div></div>
+      <div class="row"><span><b>${esc(T('roi_reserve'))}</b></span><div class="bar z-ok"><b style="width:${Math.max(2, 100 * r.res / mx)}%"></b><em>${esc(smoney(r.res))}${esc(t('per_month'))}</em></div></div></div>
+    <div class="savings"><span>${esc(T('roi_save'))}</span><b>${esc(smoney(r.save))}${esc(t('per_month'))}</b><span>≈ ${esc(smoney(r.save * 12))}${esc(t('per_year'))}</span></div>
+    <div class="eff" style="margin-top:8px"><div class="ico" style="--ic:var(--accent)">${icon('clock', 16)}</div><div><b>${esc(T('roi_time'))}</b>
+      <span>${esc(T('roi_time_val', { h: nf(r.hours, 1), money: smoney(r.hoursMoney) }))}</span></div></div>
+    <p class="note">${esc(T('roi_note', { r: nf(r.A.reserve_risk * 100), k: nf((1 - r.A.reserve_k) * 100), m: r.A.manual_min, a: r.A.ai_min }))}</p>`;
+}
+const roiSection = () => `<section class="s" id="roi"><div class="wrap">
+  <div class="kicker">${esc(T('roi_kicker'))}</div><h2>${esc(T('roi_title'))}</h2><p class="lead">${esc(T('roi_lead'))}</p>
+  <div class="grid roi">
+    <section class="card">
+      <label class="field"><span>${esc(T('roi_volume'))}: <b id="rvV">${roi.volume}</b></span><input type="range" id="roiVol" min="5" max="150" value="${roi.volume}"></label>
+      <label class="field"><span>${esc(T('roi_rate'))}: <b id="rvR">${roi.rate}%</b></span><input type="range" id="roiRate" min="2" max="60" value="${roi.rate}"></label>
+      <label class="field"><span>${esc(T('roi_avg', { cur: cur() }))}</span><input type="number" id="roiAvg" min="0" step="10000" value="${roi.avg}" inputmode="numeric"></label>
+      <div class="chips">${[[5, 'roi_p1'], [40, 'roi_p2'], [100, 'roi_p3']].map(([v, k]) => `<button class="chip" data-roi="${v}">${esc(T(k))}</button>`).join('')}</div>
+    </section>
+    <section class="card tilt" id="roiRes">${roiResult()}</section>
+  </div></div></section>`;
+function updates() {
+  const M = S.meta || {}, ch = M.channel || {}, sup = M.support || {};
+  const notes = r => (r.notes && (r.notes[S.lang] || r.notes.ru)) || [];
+  const rel = (M.releases || []).slice(0, 3).map((r, i) => `<li class="rel ${i ? '' : 'cur'}"><div class="rel-head"><b>v${esc(r.version)}</b>
+    ${i ? '' : `<span class="chip static">${esc(t('upd_current'))}</span>`}<span class="muted">${esc(fDate(r.date))}</span></div>
+    <ul>${notes(r).map(n => `<li>${esc(n)}</li>`).join('')}</ul></li>`).join('');
+  return `<section class="s" id="updates"><div class="wrap">
+    <div class="kicker">${esc(T('upd_kicker'))}</div><h2>${esc(T('upd_title'))}</h2>
+    <div class="grid upd">
+      <section class="card"><h3>${icon('bell')} ${esc(t('updates_title'))}</h3>
+        <div class="ver"><div class="ico" style="--ic:var(--accent)">${icon('tag', 18)}</div><div><span class="muted">${esc(t('upd_version'))}</span>
+          <b>v${esc(M.version || '')}</b>${M.released ? `<span class="muted">${esc(t('upd_released', { d: fDate(M.released) }))}</span>` : ''}</div></div>
+        ${ch.url ? `<div class="tg-row"><div class="ico" style="--ic:#2aa3e0">${icon('bell', 18)}</div><div class="txt"><b>${esc(ch.name || ch.url)}</b>
+          <span>${esc(t('upd_hint'))}</span></div><a class="btn sm" href="${esc(ch.url)}" target="_blank" rel="noopener">${icon('ext', 14)} ${esc(t('upd_open'))}</a></div>` : ''}
+        ${rel ? `<ul class="rels">${rel}</ul>` : ''}</section>
+      <section class="card tilt"><h3>${icon('life')} ${esc(T('sup_title'))}</h3><p class="muted" style="margin-top:0">${esc(T('sup_text'))}</p>
+        ${sup.bot ? `<div class="tg-row"><div class="ico" style="--ic:#2aa3e0">${icon('send', 18)}</div><div class="txt"><b>@${esc(sup.bot)}</b><span>${esc(t('support_hint'))}</span></div></div>
+          <a class="btn primary block" href="${esc(supLink())}" target="_blank" rel="noopener">${icon('send', 16)} ${esc(T('sup_btn'))}</a>`
+          : `<div class="hint z-nodata">${icon('alert', 16)}<span>${esc(t('support_off'))}</span></div>`}
+        ${CONFIG.appUrl ? `<a class="btn block" style="margin-top:10px" href="${esc(CONFIG.appUrl)}">${icon('dash', 16)} ${esc(T('open_app'))}</a>` : ''}</section>
+    </div></div></section>`;
+}
+const footer = () => { const M = S.meta || {}, ch = M.channel || {}, sup = M.support || {};
+  return `<footer class="s-foot"><div class="wrap"><b style="color:var(--text)">ChainGuard AI</b><span>${esc(T('footer_tag'))}</span><span class="spacer"></span>
+    ${CONFIG.appUrl ? `<a href="${esc(CONFIG.appUrl)}">${esc(T('open_app'))}</a>` : ''}${ch.url ? `<a href="${esc(ch.url)}" target="_blank" rel="noopener">${esc(t('updates_title'))}</a>` : ''}
+    ${sup.bot ? `<a href="https://t.me/${esc(sup.bot)}" target="_blank" rel="noopener">${esc(T('sup_title'))}</a>` : ''}<span>v${esc(M.version || '')} · UZ · UZS</span></div></footer>`; };
+
+function render(anim = true) {
+  document.title = `ChainGuard AI — ${T('hero_title')}`;
+  $('#site').innerHTML = header() + hero() + modules() + how() + rating() + roiSection() + updates() + footer();
+  const d = LIVE ? LIVE.dash : DEMO.dash, tot = d.defects.reduce((a, b) => a + b.count, 0);
+  chart($('#heroDonut'), donut(d.defects.map(x => ({ label: L('defect_short', x.type), value: x.count, color: CAT_COLORS[x.type],
+    tip: `${L('defect', x.type)}: ${x.count} (${Math.round(100 * x.count / Math.max(tot, 1))}%)` })), t('incidents_lbl')));
+  if (anim) countUp($('#site')); else $$('[data-count]').forEach(el => { const f = el.dataset.fmt, x = +el.dataset.count; el.textContent = f === 'smoney' ? smoney(x) : f === 'pct' ? nf(x) + '%' : nf(x); });
+  animateGauges($('#site'));
+}
+
+// ───────── события ─────────
+document.addEventListener('click', e => {
+  const l = e.target.closest('[data-lang]'); if (l) { setLang(l.dataset.lang); return; }
+  const th = e.target.closest('[data-theme-set]'); if (th) { setTheme(th.dataset.themeSet); return; }
+  const r = e.target.closest('[data-roi]'); if (r) { roi.volume = +r.dataset.roi; $('#roiVol').value = roi.volume; $('#rvV').textContent = roi.volume; $('#roiRes').innerHTML = roiResult(); }
+});
+document.addEventListener('input', e => {
+  const id = e.target.id; if (!['roiVol', 'roiRate', 'roiAvg'].includes(id)) return;
+  roi.volume = +$('#roiVol').value; roi.rate = +$('#roiRate').value; roi.avg = Math.max(0, +$('#roiAvg').value || 0);
+  $('#rvV').textContent = roi.volume; $('#rvR').textContent = roi.rate + '%'; $('#roiRes').innerHTML = roiResult();
+});
+addEventListener('scroll', () => {
+  const h = document.documentElement.scrollHeight - innerHeight; $('#progress').style.width = (h > 0 ? 100 * scrollY / h : 0) + '%';
+}, { passive: true });
+
+// ───────── фон: сдержанная логистическая сеть Узбекистана ─────────
+function background() {
+  const cv = $('#bg'); if (!cv || reduceMotion) return;
+  const ctx = cv.getContext('2d'), hubs = [['TASHKENT', .78, .28], ['FERGANA', .9, .36], ['SAMARKAND', .6, .5], ['NAVOI', .46, .43], ['BUKHARA', .36, .57], ['NUKUS', .17, .26]];
+  let w, h, dpr = Math.min(2, devicePixelRatio || 1);
+  const size = () => { w = innerWidth; h = innerHeight; cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  size(); addEventListener('resize', size);
+  const packets = Array.from({ length: 9 }, (_, i) => ({ a: i % hubs.length, b: (i + 2) % hubs.length, p: Math.random(), v: .0015 + Math.random() * .0015 }));
+  const frame = () => {
+    if (!document.hidden) {
+      const cs = getComputedStyle(document.documentElement), acc = cs.getPropertyValue('--accent').trim() || '#2f6bff', mut = cs.getPropertyValue('--faint').trim() || '#8b95ab';
+      ctx.clearRect(0, 0, w, h);
+      const pts = hubs.map(([n, x, y]) => [n, x * w, y * h]);
+      ctx.globalAlpha = .35; ctx.strokeStyle = acc; ctx.lineWidth = 1;
+      for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) if (Math.hypot(pts[i][1] - pts[j][1], pts[i][2] - pts[j][2]) < w * .42) {
+        ctx.beginPath(); ctx.moveTo(pts[i][1], pts[i][2]); ctx.lineTo(pts[j][1], pts[j][2]); ctx.stroke(); }
+      ctx.globalAlpha = .9; ctx.fillStyle = acc;
+      packets.forEach(k => { k.p += k.v; if (k.p >= 1) { k.p = 0; k.a = k.b; k.b = (k.b + 1 + (Math.random() * 2 | 0)) % pts.length; }
+        const A = pts[k.a], B = pts[k.b]; ctx.beginPath(); ctx.arc(A[1] + (B[1] - A[1]) * k.p, A[2] + (B[2] - A[2]) * k.p, 2, 0, 7); ctx.fill(); });
+      ctx.fillStyle = mut; ctx.font = '10px ui-monospace,Consolas,monospace';
+      pts.forEach(([n, x, y]) => { ctx.globalAlpha = .8; ctx.beginPath(); ctx.arc(x, y, 2.5, 0, 7); ctx.fill(); ctx.globalAlpha = .6; ctx.fillText(n, x + 8, y + 3); });
+    }
+    requestAnimationFrame(frame);
+  };
+  frame();
+}
+
+(function start() {
+  document.documentElement.lang = S.lang;
+  if (!store.get('cg_theme')) S.themePref = CONFIG.defaultTheme;
+  applyTheme();
+  S.meta = { version: CONFIG.version, released: CONFIG.releases[0] && CONFIG.releases[0].date, releases: CONFIG.releases,
+    channel: { url: CONFIG.channelUrl, name: CONFIG.channelName }, support: { bot: CONFIG.supportBot } };
+  render(true); background();
+  if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
+})();
+})();
+
+</script>
+</body>
+</html>
